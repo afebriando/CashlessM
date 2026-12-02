@@ -42,6 +42,7 @@ td:first-child,th:first-child{text-align:center}
 .hero .hb{max-width:560px;height:10px;margin:0 auto 12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
 .hero .hb i{display:block;height:100%;border-radius:99px;background:#86f0cf}.hero .hv.lo~.hb i{background:#ffb88c}
 .hero .hp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero .hd{margin-top:14px;font-size:16px;font-weight:500;letter-spacing:.06em;opacity:.9}
 .hero .pill{margin:0;padding:3px 16px;font-size:16px;font-weight:600;color:#14405f}.hero .pill.pos{color:#0a6b2f}.hero .pill.neg{color:#b42318}
 #lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:16px}
 #lg .c{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18)}
@@ -52,6 +53,11 @@ td:first-child,th:first-child{text-align:center}
 body:not(.locked) #lg{display:none}body.locked main{display:none}
 .note{color:var(--mut);font-size:13px;margin:4px 0 8px;text-align:center}
 .up{color:var(--acc)}.dn{color:var(--warn)}
+/* Achievement total bulan: efek stabilo (hanya baris TOTAL) */
+table.ttl tr.tot td.up b,table.ttl tr.tot td.dn b{display:inline-block;padding:2px 14px;font-size:28px;font-weight:800;color:#111;border-radius:4px 14px 6px 12px;transform:rotate(-1.2deg);box-decoration-break:clone}
+table.ttl tr.tot td.up b{background:linear-gradient(100deg,rgba(57,255,20,.15) 0%,#7dff4f 6%,#4dff3a 94%,rgba(57,255,20,.2) 100%);box-shadow:0 0 0 1px rgba(57,200,20,.25)}
+table.ttl tr.tot td.dn b{background:linear-gradient(100deg,rgba(255,225,0,.15) 0%,#ffe94a 6%,#ffd400 94%,rgba(255,200,0,.2) 100%);box-shadow:0 0 0 1px rgba(220,170,0,.3)}
+@media print{table.ttl tr.tot td.up b,table.ttl tr.tot td.dn b{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body class="locked">
@@ -89,7 +95,6 @@ body:not(.locked) #lg{display:none}body.locked main{display:none}
 <div class="sec"><div id="hero" class="hero"></div><div class="sw"><div id="main"></div></div>
 </div>
 
-<p class="note">Total Transaction = Cash + Cashless. Return, biaya iklan, dan baris &quot;Total&quot; di Sales Report tidak dihitung. Atur &quot;Sampai tanggal&quot; sesuai periode laporan.</p>
 
 <div class="g2">
  <div class="sec"><h2 id="t2"></h2><div class="sw"><table id="dy"></table></div></div>
@@ -128,7 +133,7 @@ function draw(){const m=$("mo").value,q0=mr(m);let fr=$("df").value||q0[0],to=$(
  const B=ks.map(k=>({k,lb:"WEEK "+ +k.slice(5),a:[...WH.map(w=>sum(inW(k,w[0]))),sum(inW(k))]}));
 const TT={k:null,lb:"TOTAL "+mn.toUpperCase(),a:[...WH.map(w=>sum(R.filter(r=>r[1]===w[0]))),sum(R)]};
   {const ld=R.length?R.map(r=>r[0]).sort().pop():null;{const ach=AC(TT.a[2]),ok=ach>=100,f1=x=>x.toFixed(1).replace(".",",")+"%";
-   $("hero").innerHTML=`<div class="ht">Achievment bulan ${MN[+m.slice(5)-1]}</div><div class="hv ${ok?"ok":"lo"}">${f1(ach)}</div><div class="hb"><i style="width:${Math.min(100,ach)}%"></i></div><div class="hp"><span class="pill">% Cashless ${pr(TT.a[2]).toFixed(2).replace(".",",")}%</span><span class="pill">Target ${pc1(TG)}</span><span class="pill ${ok?"pos":"neg"}">${ok?"Tercapai":"Belum tercapai"}</span></div>`}
+   $("hero").innerHTML=`<div class="ht">Achievment bulan ${MN[+m.slice(5)-1]}</div><div class="hv ${ok?"ok":"lo"}">${f1(ach)}</div><div class="hb"><i style="width:${Math.min(100,ach)}%"></i></div><div class="hp"><span class="pill">% Cashless ${pr(TT.a[2]).toFixed(2).replace(".",",")}%</span><span class="pill">Target ${pc1(TG)}</span><span class="pill ${ok?"pos":"neg"}">${ok?"Tercapai":"Belum tercapai"}</span></div><div class="hd">Data tanggal ${dm(fr)} ${fr.slice(0,4)} s/d ${dm(to)} ${to.slice(0,4)}</div>`}
   MSG=ld?{bln:MN[+m.slice(5)-1],thn:m.slice(0,4),mg:+wk(ld),tgl:(+ld.slice(8))+" "+MN[+ld.slice(5,7)-1],ach:AC(TT.a[2]),pct:pr(TT.a[2])}:null;upPv()}
  const tbl=(items,cls)=>{let h1='<tr><th rowspan="2">WH</th>',h2="<tr>";
  items.forEach(({b,p})=>{let pill="";if(p){const d=pr(b.a[2])-pr(p.a[2]);pill=`<span class="pill ${d<0?"neg":"pos"}">(${sg(d)}% dari week ${+p.k.slice(5)})</span>`}
@@ -207,12 +212,12 @@ function sha256(s){const m=new TextEncoder().encode(s),l=m.length,n=((l+9+63)>>6
 // login: hanya hash yang disimpan; username/password tidak peka huruf besar-kecil
 const AUTH="5f18de5f231e88c74e88332778fe2db75a72fef47834496042737faaddac07d2";
 const unlock=()=>document.body.classList.remove("locked");
-try{if(sessionStorage.getItem("cm_auth")==="1")unlock()}catch(e){}
+try{if(localStorage.getItem("cm_auth")==="1")unlock()}catch(e){}
 function login(){const u=$("lu").value.trim().toUpperCase(),p=$("lp").value.trim().toUpperCase();
- if(sha256("cm|"+u+":"+p)===AUTH){try{sessionStorage.setItem("cm_auth","1")}catch(e){}$("le").textContent="";$("lp").value="";unlock()}
+ if(sha256("cm|"+u+":"+p)===AUTH){try{localStorage.setItem("cm_auth","1")}catch(e){}$("le").textContent="";$("lp").value="";unlock()}
  else{$("le").textContent="Username atau password salah";$("lp").value="";$("lp").focus()}}
 $("lb").onclick=login;$("lu").onkeydown=$("lp").onkeydown=e=>{if(e.key==="Enter")login()};
-$("lo").onclick=()=>{try{sessionStorage.removeItem("cm_auth")}catch(e){}$("lu").value=$("lp").value="";$("le").textContent="";document.body.classList.add("locked");$("lu").focus()};
+$("lo").onclick=()=>{try{localStorage.removeItem("cm_auth")}catch(e){}$("lu").value=$("lp").value="";$("le").textContent="";document.body.classList.add("locked");$("lu").focus()};
 if(document.body.classList.contains("locked"))$("lu").focus();
 fill();
 </script>
