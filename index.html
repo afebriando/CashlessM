@@ -172,7 +172,7 @@ $("f").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileRead
   a.slice(3).forEach(r=>{let d=r[2];if(typeof d==="number"&&d>40000)d=new Date(Math.round((d-25569)*864e5)).toISOString().slice(0,10);
    else if(typeof d==="string"&&/^\d{4}-\d{2}-\d{2}/.test(d))d=d.slice(0,10);else return;
    const n=i=>Number(r[i])||0;out.push([d,String(r[6]||"").trim(),n(10),n(11),n(14),n(16),n(17),n(20),n(21),n(22),n(23)])});
-  if(!out.length)throw new Error("Tidak ada baris data");rows=out;srcName=f.name;fill()}catch(err){alert("File tidak terbaca sebagai Sales Report: "+err.message)}};
+  if(!out.length)throw new Error("Tidak ada baris data");rows=out;srcName=f.name;try{localStorage.setItem("cm_data",JSON.stringify({rows:out,src:f.name}))}catch(e){alert("Data tampil, tapi terlalu besar untuk disimpan di browser: setelah refresh akan kembali ke data bawaan.")}fill()}catch(err){alert("File tidak terbaca sebagai Sales Report: "+err.message)}};
  rd.readAsArrayBuffer(f);e.target.value=""};
 let MSG=null;let TG=62;const AC=o=>o.t&&TG?o.c/o.t*10000/TG:0;
 // tampilan target dibulatkan 1 desimal, perhitungan tetap memakai nilai penuh (TG)
@@ -219,6 +219,7 @@ function login(){const u=$("lu").value.trim().toUpperCase(),p=$("lp").value.trim
 $("lb").onclick=login;$("lu").onkeydown=$("lp").onkeydown=e=>{if(e.key==="Enter")login()};
 $("lo").onclick=()=>{try{localStorage.removeItem("cm_auth")}catch(e){}$("lu").value=$("lp").value="";$("le").textContent="";document.body.classList.add("locked");$("lu").focus()};
 if(document.body.classList.contains("locked"))$("lu").focus();
+try{const sd=JSON.parse(localStorage.getItem("cm_data")||"null");if(sd&&Array.isArray(sd.rows)&&sd.rows.length){rows=sd.rows;srcName=sd.src||srcName}}catch(e){}
 fill();
 </script>
 </body>
