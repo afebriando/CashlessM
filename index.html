@@ -77,6 +77,7 @@ table.ttl tr.tot td.dn b{background:linear-gradient(100deg,rgba(255,225,0,.15) 0
  <button class="p" id="up">Upload Sales Report</button>
  <input type="file" id="f" accept=".xlsx,.xls">
  <button id="cp">Salin tabel</button>
+ <button id="ex" class="p">Export HTML</button>
  <button id="wa" class="p">Kirim ke WhatsApp</button>
  <button id="tx">Atur teks WA</button>
  <button id="lo">Keluar</button>
@@ -218,6 +219,47 @@ function login(){const u=$("lu").value.trim().toUpperCase(),p=$("lp").value.trim
  else{$("le").textContent="Username atau password salah";$("lp").value="";$("lp").focus()}}
 $("lb").onclick=login;$("lu").onkeydown=$("lp").onkeydown=e=>{if(e.key==="Enter")login()};
 $("lo").onclick=()=>{try{localStorage.removeItem("cm_auth")}catch(e){}$("lu").value=$("lp").value="";$("le").textContent="";document.body.classList.add("locked");$("lu").focus()};
+
+// ===== Export HTML: hasil final (hanya baca, tanpa script/input) =====
+$("ex").onclick=()=>{
+ try{
+  const css=[...document.querySelectorAll("head style")].map(x=>x.textContent).join("\n");
+  const th=document.documentElement.dataset.theme||"light";
+  const g=id=>document.getElementById(id).outerHTML;
+  const body=`<main>
+<h1>Cashless Monitoring AMO Batam</h1>
+<p class="sub">${$("src").innerHTML}</p>
+<div class="sec">${g("hero")}<div class="sw">${g("main")}</div></div>
+<div class="g2">
+ <div class="sec"><h2>${$("t2").innerHTML}</h2><div class="sw">${g("dy")}</div></div>
+ <div class="sec"><h2>${$("t1").innerHTML}</h2><div class="sw">${g("ch")}</div></div>
+</div>
+<p class="note" style="text-align:center">Laporan final &middot; hanya baca &middot; diekspor ${new Date().toLocaleString("id-ID")}</p>
+</main>`;
+  const mo=$("mo").options[$("mo").selectedIndex].text;
+  const html=`<!DOCTYPE html>
+<html lang="id" data-theme="${th}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cashless Monitoring AMO Batam - ${mo}</title>
+<style>
+${css}
+#lg,.bar,#tp{display:none!important}
+body{-webkit-user-select:text;user-select:text}
+</style>
+</head>
+<body>
+${body}
+</body>
+</html>`;
+  const a=document.createElement("a"),fn="Cashless_Monitoring_"+mo.replace(/\s+/g,"_")+".html";
+  a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));a.download=fn;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("st").textContent="File "+fn+" berhasil diekspor.";
+ }catch(e){$("st").textContent="Gagal export: "+e.message}
+};
 if(document.body.classList.contains("locked"))$("lu").focus();
 try{const sd=JSON.parse(localStorage.getItem("cm_data")||"null");if(sd&&Array.isArray(sd.rows)&&sd.rows.length){rows=sd.rows;srcName=sd.src||srcName}}catch(e){}
 fill();
