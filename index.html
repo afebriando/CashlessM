@@ -27,7 +27,7 @@ tr>:last-child{border-right:0}tr:last-child>*{border-bottom:0}
 th{background:linear-gradient(#2b7199,#14405f);color:#fff;font-weight:700;text-align:center}.wk{font-size:17px;border-left:2px solid #fff}.pill{display:inline-block;margin-top:2px;padding:1px 10px;border-radius:99px;background:#fff;font-size:14px}.pill.pos{color:#0a6b2f}.pill.neg{color:#b42318}td small{font-size:13px;font-weight:600}
 td:first-child,th:first-child{text-align:center}
 #main table{width:100%}#main table:not(.ttl){font-size:17px}#main table:not(.ttl) th,#main table:not(.ttl) td{padding:4px 6px}#main table:not(.ttl) th{white-space:normal;line-height:1.15}#main table:not(.ttl) th.wk{white-space:nowrap}#main table+table{margin-top:6px}#main h2.wkt{margin:10px 0 6px;font-size:22px;text-align:center;letter-spacing:.02em;color:var(--acc)}#main table.ttl{margin:0;width:100%;font-size:20px}#main table.ttl td,#main table.ttl th{padding:6px 12px}#main table.ttl td{font-weight:700}#main table.ttl .wk{font-size:22px}.sec{margin-bottom:8px}
-@media print{@page{size:A4 landscape;margin:6mm}.bar,#tp{display:none!important}body{background:#fff}main{zoom:.55;padding:0}.sec{break-inside:avoid}}tr.tot td{font-weight:700;background:var(--acc2)}
+@media print{@page{size:A4 landscape;margin:6mm}.bar,#tp,#pshd,#pdw{display:none!important}body{background:#fff}main{zoom:.55;padding:0}.sec{break-inside:avoid}}tr.tot td{font-weight:700;background:var(--acc2)}
 .pc{position:relative;font-weight:600}
 .pc i{position:absolute;left:0;bottom:0;height:3px;background:var(--acc)}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}.g2 .sec{margin-bottom:0}.g2 table{font-size:16px}.g2 th,.g2 td{padding:4px 6px}.g2 th{white-space:normal;line-height:1.15}
@@ -58,6 +58,21 @@ table.ttl tr.tot td.up b,table.ttl tr.tot td.dn b{display:inline-block;padding:2
 table.ttl tr.tot td.up b{background:linear-gradient(100deg,rgba(57,255,20,.15) 0%,#7dff4f 6%,#4dff3a 94%,rgba(57,255,20,.2) 100%);box-shadow:0 0 0 1px rgba(57,200,20,.25)}
 table.ttl tr.tot td.dn b{background:linear-gradient(100deg,rgba(255,225,0,.15) 0%,#ffe94a 6%,#ffd400 94%,rgba(255,200,0,.2) 100%);box-shadow:0 0 0 1px rgba(220,170,0,.3)}
 @media print{table.ttl tr.tot td.up b,table.ttl tr.tot td.dn b{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#ps{display:none}body.psv #ps{display:block}body.psv #v1,body.psv #v2{display:none}
+#ps table{font-size:16px}#ps th,#ps td{padding:5px 8px}#ps th{white-space:normal;line-height:1.15}
+#ps td.nm{text-align:left;font-weight:600}#ps td.rk{font-weight:700}
+#ps tr.r1 td.rk{color:#b8860b}
+.pbar{display:flex;gap:10px;justify-content:center;align-items:end;flex-wrap:wrap;margin-bottom:6px}
+#pp{display:none;position:absolute;z-index:30;top:100%;left:0;width:340px;max-width:90vw;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);text-align:left}
+#pp input[type=text]{width:100%;margin-bottom:6px}
+#pp .pb{display:flex;gap:6px;margin-bottom:6px}
+#pl{max-height:300px;overflow:auto}
+#pl label{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--ink);padding:3px 2px;cursor:pointer}
+#pl label small{color:var(--mut)}
+#pl input{padding:0;width:auto}
+main{position:relative}
+#pdw{position:absolute;top:6px;right:12px;z-index:5;display:flex;flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--mut);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+#pdw input{width:auto;padding:0;margin:0}
 </style>
 </head>
 <body class="locked">
@@ -66,6 +81,7 @@ table.ttl tr.tot td.dn b{background:linear-gradient(100deg,rgba(255,225,0,.15) 0
  <label>Password<input id="lp" type="password" autocomplete="current-password"></label>
  <div class="er" id="le"></div><button class="p" id="lb">Masuk</button></div></div></div>
 <main>
+<label id="pdw"><input type="checkbox" id="pdef"> Jadikan Achievement Per Sales tampilan awal</label>
 <h1>Cashless Monitoring AMO Batam</h1>
 <p class="sub" id="src"></p>
 <div class="bar">
@@ -74,6 +90,7 @@ table.ttl tr.tot td.dn b{background:linear-gradient(100deg,rgba(255,225,0,.15) 0
  <label>Dari tanggal<input id="df" type="date"></label>
  <label>Sampai tanggal<input id="dt" type="date"></label>
  <button id="th">Mode gelap</button>
+ <button id="vw" class="p">Achievement Per Sales</button>
  <button class="p" id="up">Upload Sales Report</button>
  <input type="file" id="f" accept=".xlsx,.xls">
  <button id="cp">Salin tabel</button>
@@ -93,13 +110,25 @@ table.ttl tr.tot td.dn b{background:linear-gradient(100deg,rgba(255,225,0,.15) 0
  <button id="tr">Kembalikan standar</button>
 </div>
 
-<div class="sec"><div id="hero" class="hero"></div><div class="sw"><div id="main"></div></div>
+<div class="sec" id="v1"><div id="hero" class="hero"></div><div class="sw"><div id="main"></div></div>
 </div>
 
 
-<div class="g2">
+<div class="g2" id="v2">
  <div class="sec"><h2 id="t2"></h2><div class="sw"><table id="dy"></table></div></div>
  <div class="sec"><h2 id="t1"></h2><div class="sw"><table id="ch"></table></div></div>
+</div>
+<div id="ps">
+ <div id="phero" class="hero"></div>
+ <div class="sec" id="pshd"><h2 id="pst"></h2>
+  <div class="pbar"><label>Week<select id="pw"></select></label>
+   <button id="px" class="p">Export Excel</button>
+   <div style="position:relative"><button id="pk" class="p">Pilih Sales</button>
+    <div id="pp"><input type="text" id="pq" placeholder="Cari nama sales / region" autocomplete="off">
+     <div class="pb"><button id="pa">Pilih semua</button><button id="pn">Kosongkan</button></div>
+     <div id="pl"></div></div></div></div>
+  <p class="note" id="psn"></p></div>
+ <div id="pbody"></div>
 </div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -157,7 +186,7 @@ const TT={k:null,lb:"TOTAL "+mn.toUpperCase(),a:[...WH.map(w=>sum(R.filter(r=>r[
  $("t2").textContent="Harian - "+mn;
  let d=`<tr><th>Hari, Tanggal</th><th>Week</th><th>Total</th><th>Cashless</th><th>%</th><th>Target</th><th>Achievement</th></tr>`;
  [...new Set(R.map(r=>r[0]))].sort().forEach(x=>{const o=sum(R.filter(r=>r[0]===x));d+=`<tr><td>${new Date(x+"T00:00:00Z").toLocaleDateString("id-ID",{weekday:"long",timeZone:"UTC"})}, ${dm(x)}</td><td>${+wk(x)}</td><td>${nf(o.t)}</td><td>${nf(o.c)}</td><td class="pc">${pf(o.c,o.t)}<i style="width:${Math.min(100,pr(o))}%"></i></td><td>${tf()}</td><td class="${AC(o)>=100?"up":"dn"}"><b>${AC(o).toFixed(1)}%</b></td></tr>`});
- $("dy").innerHTML=d}
+ $("dy").innerHTML=d;drawPS()}
 function mr(m){const d=rows.map(r=>r[0]).filter(x=>x.slice(0,7)===m).sort();return[d[0],d[d.length-1]]}
 $("mo").onchange=()=>{const q=mr($("mo").value);$("df").value=q[0];$("dt").value=q[1];draw()};
 $("df").onchange=$("dt").onchange=draw;
@@ -172,7 +201,7 @@ $("f").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileRead
   const a=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});const out=[];
   a.slice(3).forEach(r=>{let d=r[2];if(typeof d==="number"&&d>40000)d=new Date(Math.round((d-25569)*864e5)).toISOString().slice(0,10);
    else if(typeof d==="string"&&/^\d{4}-\d{2}-\d{2}/.test(d))d=d.slice(0,10);else return;
-   const n=i=>Number(r[i])||0;out.push([d,String(r[6]||"").trim(),n(10),n(11),n(14),n(16),n(17),n(20),n(21),n(22),n(23)])});
+   const n=i=>Number(r[i])||0;out.push([d,String(r[6]||"").trim(),n(10),n(11),n(14),n(16),n(17),n(20),n(21),n(22),n(23),String(r[4]||"").trim(),String(r[7]||"").trim()])});
   if(!out.length)throw new Error("Tidak ada baris data");rows=out;srcName=f.name;try{localStorage.setItem("cm_data",JSON.stringify({rows:out,src:f.name}))}catch(e){alert("Data tampil, tapi terlalu besar untuk disimpan di browser: setelah refresh akan kembali ke data bawaan.")}fill()}catch(err){alert("File tidak terbaca sebagai Sales Report: "+err.message)}};
  rd.readAsArrayBuffer(f);e.target.value=""};
 let MSG=null;let TG=62;const AC=o=>o.t&&TG?o.c/o.t*10000/TG:0;
@@ -194,7 +223,7 @@ $("tg").oninput=$("tg").onchange=()=>{TG=parseFloat($("tg").value)||62;try{local
 const WA="6285156669698";
 $("wa").onclick=async()=>{const b=$("wa"),st=$("st");b.disabled=true;st.textContent="Mengambil screenshot...";
  try{const mn=document.querySelector("main"),tw=Math.max(...[...document.querySelectorAll(".sw table")].map(t=>t.scrollWidth)),W=Math.max(tw+60,mn.scrollWidth);
-  const cv=await html2canvas(mn,{scale:2,useCORS:true,width:W,windowWidth:W,backgroundColor:getComputedStyle(document.body).backgroundColor,onclone:d=>{const m=d.querySelector("main");m.style.width=W+"px";m.style.maxWidth="none";d.querySelectorAll(".sw").forEach(x=>x.style.overflow="visible");d.querySelector(".bar").style.display="none";d.querySelector("#tp").style.display="none"}});
+  const cv=await html2canvas(mn,{scale:2,useCORS:true,width:W,windowWidth:W,backgroundColor:getComputedStyle(document.body).backgroundColor,onclone:d=>{const m=d.querySelector("main");m.style.width=W+"px";m.style.maxWidth="none";d.querySelectorAll(".sw").forEach(x=>x.style.overflow="visible");d.querySelector(".bar").style.display="none";d.querySelector("#tp").style.display="none";const hd=d.querySelector("#pshd");if(hd)hd.style.display="none";const pw=d.querySelector("#pdw");if(pw)pw.style.display="none"}});
   const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
   let ok=false;try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);ok=true}catch(e){}
   if(!ok){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Cashless_Monitoring.png";a.click()}
@@ -262,7 +291,149 @@ ${body}
 };
 if(document.body.classList.contains("locked"))$("lu").focus();
 try{const sd=JSON.parse(localStorage.getItem("cm_data")||"null");if(sd&&Array.isArray(sd.rows)&&sd.rows.length){rows=sd.rows;srcName=sd.src||srcName}}catch(e){}
+// ===== Achievement Per Sales (nama salesman = kolom E Sales Report, indeks 11 di rows) =====
+function drawPS(kl){PSX=null;$("phero").innerHTML="";
+ const m=$("mo").value,q0=mr(m);let fr=$("df").value||q0[0],to=$("dt").value||q0[1];if(fr>to)[fr,to]=[to,fr];
+ let R=rows.filter(r=>r[0]>=fr&&r[0]<=to);
+ const ks=[...new Set(R.map(r=>wy(r[0])))].sort(),old=$("pw").value;
+ $("pw").innerHTML='<option value="">Semua week</option>'+ks.map(k=>`<option value="${k}">Week ${+k.slice(5)}</option>`).join("");
+ $("pw").value=ks.includes(old)?old:"";
+ const pk=$("pw").value;if(pk)R=R.filter(r=>wy(r[0])===pk);
+ const lbl=pk?"Week "+(+pk.slice(5))+" - "+MN[+m.slice(5)-1]:(fr===q0[0]&&to===q0[1]?MN[+m.slice(5)-1]:dm(fr)+" s/d "+dm(to));
+ $("pst").textContent="Achievement Per Sales - "+lbl;
+ if(!R.length){$("psn").textContent="Tidak ada data pada periode ini.";$("pbody").innerHTML="";return}
+ if(!R.some(r=>r[11])){$("psn").textContent="Data salesman (kolom E) belum ada di data tersimpan. Klik Upload Sales Report dan pilih file Sales Report sekali lagi.";$("pbody").innerHTML="";return}
+ const keyOf=r=>(r[11]||"(Tanpa nama)")+"\u0001"+(r[12]||"-");
+ PKS=[...new Set(R.map(keyOf))].sort((a,b)=>a.localeCompare(b));
+ if(!kl)buildPick();
+ {const ns=PKS.filter(k=>!PEX.has(k)).length;$("pk").textContent=`Pilih Sales (${ns}/${PKS.length})`}
+ const R0=R;R=R.filter(r=>!PEX.has(keyOf(r)));
+ if(!R.length){$("psn").textContent="Belum ada sales yang dipilih. Klik Pilih Sales lalu centang sales yang ingin ditampilkan.";$("pbody").innerHTML="";return}
+ let tot=0,ok=0,h="";PSX={lbl,w:[],raw:R0};
+ WH.forEach(w=>{const L=R.filter(r=>r[1]===w[0]);if(!L.length)return;
+  const g={};L.forEach(r=>{const k=(r[11]||"(Tanpa nama)")+"\u0001"+(r[12]||"-");(g[k]=g[k]||[]).push(r)});
+  const A=Object.keys(g).map(k=>({k:k.split("\u0001")[0],rg:k.split("\u0001")[1],o:sum(g[k])})).sort((a,b)=>AC(b.o)-AC(a.o)||b.o.t-a.o.t);
+  const st=sum(L),n=A.length,c=A.filter(x=>AC(x.o)>=100).length;tot+=n;ok+=c;PSX.w.push({n:w[1],A,st});
+  let t=`<tr><th>Rank</th><th>Region</th><th>Salesman</th><th>TOTAL TRANSACTION</th><th>CASHLESS</th><th>%CASHLESS</th><th>TARGET</th><th>ACHIEVEMENT</th></tr>`;
+  A.forEach((x,i)=>{const o=x.o;t+=`<tr class="${i==0?"r1":""}"><td class="rk">${i+1}</td><td>${x.rg}</td><td class="nm">${x.k}</td><td>${nf(o.t)}</td><td>${nf(o.c)}</td><td class="pc">${pf(o.c,o.t)}<i style="width:${Math.min(100,o.t?o.c/o.t*100:0)}%"></i></td><td>${tf()}</td><td class="${AC(o)>=100?"up":"dn"}"><b>${AC(o).toFixed(1)}%</b></td></tr>`});
+  t+=`<tr class="tot"><td></td><td></td><td class="nm">TOTAL ${w[1]}</td><td>${nf(st.t)}</td><td>${nf(st.c)}</td><td>${pf(st.c,st.t)}</td><td>${tf()}</td><td class="${AC(st)>=100?"up":"dn"}"><b>${AC(st).toFixed(1)}%</b></td></tr>`;
+  h+=`<div class="sec"><h2>${w[1]}</h2><p class="note">${c} dari ${n} salesman achievement &ge; 100%</p><div class="sw"><table>${t}</table></div></div>`});
+ {const S=sum(R);PSX.all=S;PSX.n=tot;
+  const row=(n,o,cnt,cls)=>`<tr class="${cls||""}"><td>${n}</td><td>${cnt}</td><td>${nf(o.t)}</td><td>${nf(o.c)}</td><td class="pc">${pf(o.c,o.t)}<i style="width:${Math.min(100,o.t?o.c/o.t*100:0)}%"></i></td><td>${tf()}</td><td class="${AC(o)>=100?"up":"dn"}"><b>${AC(o).toFixed(1)}%</b></td></tr>`;
+  let t=`<tr><th>WH</th><th>JUMLAH SALES</th><th>TOTAL TRANSACTION</th><th>CASHLESS</th><th>%CASHLESS</th><th>TARGET</th><th>ACHIEVEMENT</th></tr>`;
+  PSX.w.forEach(x=>t+=row(x.n,x.st,x.A.length));
+  t+=row("TOTAL GABUNGAN",S,tot,"tot");
+  {const ach=AC(S),ok=ach>=100,f1=x=>x.toFixed(1).replace(".",",")+"%",ds=R.map(r=>r[0]).sort(),ns=PKS.filter(k=>!PEX.has(k)).length;
+   $("phero").innerHTML=`<div class="ht">Achievment ${pk?lbl:(fr===q0[0]&&to===q0[1]?"bulan "+MN[+m.slice(5)-1]:lbl)}</div><div class="hv ${ok?"ok":"lo"}">${f1(ach)}</div><div class="hb"><i style="width:${Math.min(100,ach)}%"></i></div><div class="hp"><span class="pill">% Cashless ${(S.t?S.c/S.t*100:0).toFixed(2).replace(".",",")}%</span><span class="pill">Target ${pc1(TG)}</span><span class="pill ${ok?"pos":"neg"}">${ok?"Tercapai":"Belum tercapai"}</span><span class="pill">${ns} sales</span></div><div class="hd">Data tanggal ${dm(ds[0])} ${ds[0].slice(0,4)} s/d ${dm(ds[ds.length-1])} ${ds[ds.length-1].slice(0,4)}</div>`}
+  h=`<div class="sec"><h2>TOTAL GABUNGAN ${WH.map(w=>w[1]).join(" + ")}</h2><div class="sw"><table class="ttl">${t}</table></div></div>`+h}
+ $("psn").textContent=`Target cashless ${tf()} | ${ok} dari ${tot} salesman sudah mencapai 100%`;
+ $("pbody").innerHTML=h}
+$("pw").onchange=()=>drawPS();
+const setPV=o=>{document.body.classList.toggle("psv",o);$("vw").textContent=o?"Kembali ke Monitoring":"Achievement Per Sales";if(o)drawPS();window.scrollTo(0,0)};
+$("vw").onclick=()=>setPV(!document.body.classList.contains("psv"));
+try{$("pdef").checked=localStorage.getItem("cm_psdef")==="1"}catch(e){}
+$("pdef").onchange=()=>{try{localStorage.setItem("cm_psdef",$("pdef").checked?"1":"0")}catch(e){}};
+// ===== Pilih sales yang ditampilkan (disimpan di browser) =====
+let PEX=new Set(),PKS=[];try{PEX=new Set(JSON.parse(localStorage.getItem("cm_psx")||"[]"))}catch(e){}
+const svx=()=>{try{localStorage.setItem("cm_psx",JSON.stringify([...PEX]))}catch(e){}};
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function buildPick(){$("pl").innerHTML=PKS.map((k,i)=>{const[a,b]=k.split("\u0001");return `<label data-q="${esc((a+" "+b).toLowerCase())}"><input type="checkbox" data-i="${i}" ${PEX.has(k)?"":"checked"}><span>${esc(a)} <small>${esc(b)}</small></span></label>`}).join("");applyQ()}
+function applyQ(){const q=$("pq").value.trim().toLowerCase();[...$("pl").children].forEach(l=>l.style.display=!q||l.dataset.q.includes(q)?"":"none")}
+$("pk").onclick=e=>{e.stopPropagation();$("pp").style.display=$("pp").style.display==="block"?"none":"block"};
+$("pp").onclick=e=>e.stopPropagation();
+document.addEventListener("click",()=>{$("pp").style.display="none"});
+$("pq").oninput=applyQ;
+$("pl").onchange=e=>{const i=e.target.dataset.i;if(i==null)return;const k=PKS[+i];e.target.checked?PEX.delete(k):PEX.add(k);svx();drawPS(true)};
+const setVis=on=>{[...$("pl").children].forEach(l=>{if(l.style.display==="none")return;const cb=l.querySelector("input"),k=PKS[+cb.dataset.i];on?PEX.delete(k):PEX.add(k);cb.checked=on});svx();drawPS(true)};
+$("pa").onclick=()=>setVis(true);$("pn").onclick=()=>setVis(false);
+// ===== Export Excel Achievement Per Sales: rumus + sheet sumber data + tampilan tabel =====
+let PSX=null,STY=false;
+// pustaka xlsx-js-style (kompatibel dengan SheetJS, menambah dukungan garis/warna); bila gagal dimuat, export tetap jalan tanpa warna
+const loadSty=()=>new Promise(res=>{if(STY)return res(true);
+ const u=["https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js","https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"];
+ const t=i=>{if(i>=u.length)return res(false);const sc=document.createElement("script");sc.src=u[i];sc.onload=()=>{STY=true;res(true)};sc.onerror=()=>{sc.remove();t(i+1)};document.head.appendChild(sc)};t(0)});
+$("px").onclick=async()=>{
+ if(!PSX||!PSX.w.length){$("psn").textContent="Tidak ada data untuk diexport.";return}
+ $("psn").textContent="Menyiapkan file Excel...";
+ const sty=await loadSty();
+ try{
+  const tg=TG/100,N="#,##0",P2="0.00%",P1="0.0%",DS="'Data Sumber'!",PS="'Per Sales'!";
+  const mk=()=>({c:{},k:{},rt:{},mr:0,mc:0}),ec=XLSX.utils.encode_cell;
+  const put=(w,r,c,v,o)=>{o=o||{};const x=typeof v==="number"?{t:"n",v}:{t:"s",v:String(v)};if(o.f)x.f=o.f;if(o.z)x.z=o.z;w.c[ec({r,c})]=x;if(o.k)w.k[ec({r,c})]=o.k;if(r>w.mr)w.mr=r;if(c>w.mc)w.mc=c};
+  const rt=(w,r,t)=>{w.rt[r]=t};
+  const BD={style:"thin",color:{rgb:"A9B7B2"}},BR={top:BD,bottom:BD,left:BD,right:BD};
+  const st=(t,c,x,ctr,k)=>{
+   if(t==="title")return{font:{bold:true,sz:14,color:{rgb:"14405F"}}};
+   if(t==="note")return{font:{italic:true,color:{rgb:"5D6F69"}}};
+   if(t==="tgl")return c===0?{font:{bold:true}}:c===1?{font:{bold:true},fill:{patternType:"solid",fgColor:{rgb:"FFF2CC"}},border:BR,alignment:{horizontal:"center"}}:null;
+   if(t==="hdr")return{font:{bold:true,color:{rgb:"FFFFFF"}},fill:{patternType:"solid",fgColor:{rgb:"14405F"}},border:BR,alignment:{horizontal:"center",vertical:"center",wrapText:true}};
+   const o={border:BR,alignment:{horizontal:x.t==="n"&&!ctr?"right":(ctr?"center":"left"),vertical:"center"}};
+   if(t==="sub"){o.font={bold:true};o.fill={patternType:"solid",fgColor:{rgb:"E3F0EE"}}}
+   if(t==="tot"){o.font={bold:true,sz:12};o.fill={patternType:"solid",fgColor:{rgb:"BFD9E6"}}}
+   if(k==="ach"&&x.t==="n"){const ok=x.v>=1;o.font={bold:true,color:{rgb:ok?"006100":"9C5700"}};o.fill={patternType:"solid",fgColor:{rgb:ok?"C6EFCE":"FFEB9C"}}}
+   return o};
+  const fin=(w,cols,ctr,filt)=>{const o={};
+   Object.keys(w.rt).forEach(rs=>{const t=w.rt[rs];if(t==="data"||t==="sub"||t==="tot")for(let c=0;c<=w.mc;c++){const a=ec({r:+rs,c});if(!w.c[a])w.c[a]={t:"s",v:""}}});
+   Object.keys(w.c).forEach(a=>{const x=w.c[a],cc=XLSX.utils.decode_cell(a),t=w.rt[cc.r];if(sty&&t){const q=st(t,cc.c,x,ctr.includes(cc.c),w.k[a]);if(q)x.s=q}o[a]=x});
+   o["!ref"]=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:w.mr,c:w.mc}});o["!cols"]=cols.map(n=>({wch:n}));
+   const rr=[];Object.keys(w.rt).forEach(r=>{if(w.rt[r]==="hdr")rr[+r]={hpx:32}});o["!rows"]=rr;
+   if(filt)o["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:w.mr,c:w.mc}})};
+   return o};
+  // --- Sheet Data Sumber (data Sales Report mentah + rumus Cash/Cashless/Total) ---
+  const raw=[...PSX.raw].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0),nm=Object.fromEntries(WH),d=mk(),last=raw.length+1;
+  ["Tanggal","Week","WH","Nama WH","Region (H)","Salesman (E)","Cash Import (K)","Account Redem. (L)","QRIS (O)","A/R Cash (Q)","A/R Account Redem. (R)","Giro (U)","Direct Debit (V)","A/R QRIS (W)","Cash","Cashless","Total Transaction"].forEach((h,i)=>put(d,0,i,h));
+  rt(d,0,"hdr");
+  raw.forEach((r,i)=>{const x=i+1,n=x+1;rt(d,x,"data");
+   put(d,x,0,Math.round(new Date(r[0]+"T00:00:00Z")/864e5)+25569,{z:"dd-mm-yyyy"});
+   put(d,x,1,+wk(r[0]));put(d,x,2,r[1]);put(d,x,3,nm[r[1]]||r[1]);put(d,x,4,r[12]||"-");put(d,x,5,r[11]||"(Tanpa nama)");
+   [2,3,4,5,6,7,8,9].forEach((k,j)=>put(d,x,6+j,r[k],{z:N}));
+   put(d,x,14,cs(r),{f:`G${n}+J${n}`,z:N});
+   put(d,x,15,cl(r),{f:`H${n}+I${n}+K${n}+L${n}+M${n}+N${n}`,z:N});
+   put(d,x,16,cs(r)+cl(r),{f:`O${n}+P${n}`,z:N})});
+  const rg=c=>`${DS}$${c}$2:$${c}$${last}`;
+  // --- Sheet Per Sales (SUMIFS ke Data Sumber) ---
+  const p=mk();
+  put(p,0,0,"ACHIEVEMENT PER SALES - "+PSX.lbl.toUpperCase());rt(p,0,"title");
+  put(p,1,0,"Target cashless (ubah di sini)");put(p,1,1,tg,{z:P1});rt(p,1,"tgl");
+  ["WH","Rank","Region","Salesman","Total Transaction","Cashless","% Cashless","Target","Achievement"].forEach((h,i)=>put(p,3,i,h));rt(p,3,"hdr");
+  let r0=4;const subs=[];
+  const calc=(r,o)=>{const n=r+1;put(p,r,6,o.t?o.c/o.t:0,{f:`IF(E${n}=0,0,F${n}/E${n})`,z:P2});put(p,r,7,tg,{f:"$B$2",z:P1});put(p,r,8,AC(o)/100,{f:`IF(H${n}=0,0,G${n}/H${n})`,z:P1,k:"ach"})};
+  PSX.w.forEach(x=>{const s0=r0,e0=r0+x.A.length-1;
+   x.A.forEach((a,i)=>{const n=r0+1,cr=`${rg("D")},$A${n},${rg("E")},$C${n},${rg("F")},$D${n}`;rt(p,r0,"data");
+    put(p,r0,0,x.n);put(p,r0,1,i+1,{f:`RANK(I${n},$I$${s0+1}:$I$${e0+1})`,z:"0"});put(p,r0,2,a.rg);put(p,r0,3,a.k);
+    put(p,r0,4,a.o.t,{f:`SUMIFS(${rg("Q")},${cr})`,z:N});put(p,r0,5,a.o.c,{f:`SUMIFS(${rg("P")},${cr})`,z:N});
+    calc(r0,a.o);r0++});
+   rt(p,r0,"sub");put(p,r0,0,x.n);put(p,r0,3,"TOTAL "+x.n);
+   put(p,r0,4,x.st.t,{f:`SUM(E${s0+1}:E${e0+1})`,z:N});put(p,r0,5,x.st.c,{f:`SUM(F${s0+1}:F${e0+1})`,z:N});calc(r0,x.st);
+   subs.push({n:x.n,row:r0+1,cnt:x.A.length,st:x.st});r0+=2});
+  {const sf=c=>subs.map(q=>c+q.row).join("+");rt(p,r0,"tot");
+   put(p,r0,0,"TOTAL GABUNGAN");put(p,r0,3,"TOTAL GABUNGAN");
+   put(p,r0,4,PSX.all.t,{f:sf("E"),z:N});put(p,r0,5,PSX.all.c,{f:sf("F"),z:N});calc(r0,PSX.all)}
+  const pEnd=r0+1;
+  // --- Sheet Total Gabungan (mengacu ke Per Sales) ---
+  const g=mk();
+  put(g,0,0,"TOTAL GABUNGAN ACHIEVEMENT - "+PSX.lbl.toUpperCase());rt(g,0,"title");
+  put(g,1,0,"Target cashless");put(g,1,1,tg,{f:`${PS}$B$2`,z:P1});rt(g,1,"tgl");
+  ["WH","Jumlah Sales","Total Transaction","Cashless","% Cashless","Target","Achievement"].forEach((h,i)=>put(g,3,i,h));rt(g,3,"hdr");
+  const gcalc=(r,o)=>{const n=r+1;put(g,r,4,o.t?o.c/o.t:0,{f:`IF(C${n}=0,0,D${n}/C${n})`,z:P2});put(g,r,5,tg,{f:"$B$2",z:P1});put(g,r,6,AC(o)/100,{f:`IF(F${n}=0,0,E${n}/F${n})`,z:P1,k:"ach"})};
+  subs.forEach((q,i)=>{const r=4+i,n=r+1;rt(g,r,"data");put(g,r,0,q.n);
+   put(g,r,1,q.cnt,{f:`COUNTIFS(${PS}$A$5:$A$${pEnd},A${n},${PS}$B$5:$B$${pEnd},">0")`,z:"0"});
+   put(g,r,2,q.st.t,{f:`${PS}E${q.row}`,z:N});put(g,r,3,q.st.c,{f:`${PS}F${q.row}`,z:N});gcalc(r,q.st)});
+  {const r=4+subs.length,a1=5,b1=r;rt(g,r,"tot");put(g,r,0,"TOTAL GABUNGAN");
+   put(g,r,1,PSX.n,{f:`SUM(B${a1}:B${b1})`,z:"0"});put(g,r,2,PSX.all.t,{f:`SUM(C${a1}:C${b1})`,z:N});put(g,r,3,PSX.all.c,{f:`SUM(D${a1}:D${b1})`,z:N});gcalc(r,PSX.all);
+   const k=r+2;["Keterangan rumus:","Cash = Cash Import (K) + A/R Cash (Q)","Cashless = Account Redem. (L) + QRIS (O) + A/R Account Redem. (R) + Giro (U) + Direct Debit (V) + A/R QRIS (W)","Total Transaction = Cash + Cashless","% Cashless = Cashless / Total Transaction","Achievement = % Cashless / Target","Sumber: sheet Data Sumber (Sales Report). Sheet Per Sales memakai SUMIFS ke sheet tersebut. Target bisa diubah di sheet Per Sales sel B2.","Warna Achievement (hijau = 100% atau lebih, kuning = di bawah 100%) sesuai target saat file diexport."].forEach((t,i)=>{put(g,k+i,0,t);rt(g,k+i,"note")})}
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,fin(g,[30,14,20,20,12,10,14],[1]),"Total Gabungan");
+  XLSX.utils.book_append_sheet(wb,fin(p,[22,7,14,30,20,20,12,10,14],[1,2]),"Per Sales");
+  XLSX.utils.book_append_sheet(wb,fin(d,[12,7,20,24,14,30,16,18,14,14,20,14,16,14,16,16,18],[0,1],true),"Data Sumber");
+  wb.Workbook={CalcPr:{fullCalcOnLoad:true}};
+  const fn="Achievement_Per_Sales_"+PSX.lbl.replace(/[^A-Za-z0-9]+/g,"_")+".xlsx";
+  XLSX.writeFile(wb,fn);
+  $("psn").textContent="File "+fn+" berhasil diexport."+(sty?"":" (Pustaka tampilan tabel gagal dimuat, jadi file tanpa garis dan warna. Cek koneksi internet lalu coba lagi.)")
+ }catch(e){$("psn").textContent="Gagal export Excel: "+e.message}
+};
 fill();
+try{if(localStorage.getItem("cm_psdef")==="1")setPV(true)}catch(e){}
 </script>
 </body>
 </html>
